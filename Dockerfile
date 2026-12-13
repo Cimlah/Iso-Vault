@@ -36,7 +36,7 @@ RUN set -eu; \
     cp bin-arm64-efi/ipxe.efi /loaders/ipxe-arm64.efi
 
 # --- wimboot ------------------------------------------------------------------
-FROM --platform=$BUILDPLATFORM alpine:3.24 AS wimboot
+FROM --platform=$BUILDPLATFORM alpine:3.25 AS wimboot
 ADD --checksum=sha256:5f067ccdc4d084d5bf77b6c853bd0f8402dfc2b4cd1b103d358993ae97fae8e3 \
     https://github.com/ipxe/wimboot/releases/download/v2.9.0/wimboot /loaders/wimboot
 ADD --checksum=sha256:b1440c6386981fb447b2f341294ec7a59546d496dff0f075b0f698c853f1c949 \
@@ -53,7 +53,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
 # --- Runtime ------------------------------------------------------------------
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache \
         7zip \
         ca-certificates \
